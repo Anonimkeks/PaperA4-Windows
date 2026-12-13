@@ -1,6 +1,8 @@
 # PaperA4-Windows
 Modern and Upgraded PaperBack
 
+---
+
 Исходники были скомпилированы и упакованы Anonimkeks (TG: @logovo_of_anonimkeks; YouTube: @Anonimkeks, https://github.com/Anonimkeks)
 Используются dll библиотеки Qt6 - лицензия для личного использования не требуется.
 
