@@ -1,0 +1,39 @@
+Сторонние компоненты PaperA4 Windows
+
+1. PaperBack / PaperBak: Oleh Yuschuk; macOS port by Mike Buffington.
+   Ядро и производные исходники — GNU GPL v3, LICENSE.txt.
+   Исходные сведения: upstream/macos-1.2/Resources/THIRD_PARTY.txt,
+   upstream/macos-1.2/Resources/UPSTREAM.md.
+
+2. BZip2 1.0.8 — Julian Seward, лицензия bzip2/BSD-подобная.
+   Полный исходный архив: vendor/bzip2-1.0.8.tar.gz, внутри LICENSE.
+   https://sourceware.org/bzip2/
+   SHA256 ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269
+
+3. XZ / liblzma 5.8.1. Исходный архив из пользовательского macOS-комплекта:
+   upstream/macos-1.2/Vendor/xz-5.8.1-source.zip.
+   liblzma — 0BSD; COPYING и COPYING.0BSD лежат внутри исходного архива.
+   https://tukaani.org/xz/
+
+4. PDFium, бинарный выпуск из wheel pypdfium2 5.15.2.
+   Используется C API непосредственно, Python в приложении не требуется.
+   Только чтение PDF, без кодирования/декодирования PaperBack.
+   Библиотеки x64 Windows и arm64 macOS, сведения о сборках и полные
+   комплектные лицензии лежат в vendor/pdfium/<платформа>/.
+   Точные URLs и SHA256 wheel-файлов: vendor/pdfium/SOURCES.json.
+   BSD-подобные лицензии PDFium и зависимости сохранены из wheel.
+   https://pdfium.googlesource.com/pdfium/
+   https://pypi.org/project/pypdfium2/5.15.2/
+
+5. Qt 6 Core, Gui, Widgets, Concurrent, PrintSupport и Image Formats.
+   Устанавливается отдельно; в исходный архив DLL Qt не включены.
+   Используется свободная сборка Qt, проект распространяется под GPL v3.
+   При упаковке скрипт собирает DLL/плагины через windeployqt и копирует
+   каталог лицензий установленного Qt, если он имеется.
+   https://www.qt.io/licensing/open-source-lgpl-obligations
+   https://doc.qt.io/qt-6/licenses-used-in-qt.html
+
+6. Windows CNG / BCrypt, Windows SDK — системный криптографический API.
+   CommonCrypto и Security — системные API macOS, только для проверок.
+   Microsoft VC++ Redistributable устанавливается из официального пакета;
+   отдельные DLL среды разработки скрипт не распространяет.
