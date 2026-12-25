@@ -1,0 +1,61 @@
+ПРОИСХОЖДЕНИЕ PAPER A4 WINDOWS-ПОРТА
+30 ноября 2026
+
+Найденный проект:
+/Users/mistertvister/!Видео/234 - информация/PaperA4-macOS/Source
+Версия приложения: 1.2, build 3 (Resources/Info.plist).
+
+В upstream/macos-1.2 сохранена полная копия исходного комплекта без
+локальных продуктов сборки. Файлы исходного проекта не менялись.
+upstream/SHA256-original.json содержит SHA-256 всех исходных файлов.
+
+В src/core скопировано C++-ядро этого же проекта.
+Побайтово сохранены:
+  Crc16.cpp
+  Ecc.cpp
+  bmp_loader.h
+  paperbak_block.cpp
+  paperbak_block.h
+  paperbak_crypto.cpp
+  paperbak_crypto.h
+  paperbak_decoder.cpp
+  paperbak_decoder.h
+  paperbak_encode.h
+  paperbak_format.h
+  paperbak_lzma.h
+  paperbak_rectify.cpp
+  paperbak_rectify.h
+  paperbak_restore.cpp
+  paperbak_restore.h
+
+Три адаптации путей (алгоритм и формат не менялись):
+  paperbak_encode.cpp — std::filesystem::u8path при чтении и file_size.
+  paperbak_lzma.cpp   — std::filesystem::u8path при чтении.
+  bmp_loader.cpp     — std::filesystem::u8path при чтении.
+
+CommonCrypto сохранён для проверок macOS. При сборке Windows вместо
+paperbak_crypto.cpp подключается src/platform/crypto_win.cpp:
+BCryptGenRandom, PBKDF2-HMAC-SHA256 524288 итераций, ключ 24 байта,
+AES-192-CBC без дополнительного padding. Формат соли/IV тот же.
+Тест включает фиксированный шифротекст от оригинального CommonCrypto.
+
+Из PaperBakBridge.mm перенесены проверка метаданных, сборка блоков,
+проверка CRC16, повторы на уменьшенном растре и исправление геометрии.
+Исходный алгоритм rectify_grid используется без изменений.
+Из Engine.swift перенесены оболочка PAPERA4.FILE.v1, лимиты, профили,
+проверка размера и SHA-256. UTF-8 JSON имеет те же поля и порядок ключей.
+
+SwiftUI/AppKit/PDFKit заменены интерфейсом Qt Widgets, чтением изображений
+Qt и рендером PDFium. PDF экспортируется собственным небольшим потоковым
+писателем без внешней программы. Картинка кода создаётся encodePages из
+исходного ядра. PDF имеет точный MediaBox A4 и lossless bilevel-растр.
+Эти замены обслуживают платформу и не меняют физический формат данных.
+
+В tests/fixtures лежат mac-50.pdf, mac-100.pdf, mac-compressed.pdf,
+созданные неизменённым движком macOS 1.2. Соответствующие .bin — данные,
+ожидаемые после восстановления. multipage.tiff получен через ImageIO
+и исходный PaperEngine.renderPDF из четырёхстраничного тестового PDF.
+Тестовые данные синтетические и не содержат пользовательских документов.
+
+PunchCard не использовался. Сторонний кодек бумажных архивов не подставлялся.
+Авторство и исходная GNU GPL v3 сохранены; см. LICENSE.txt и THIRD-PARTY.txt.
